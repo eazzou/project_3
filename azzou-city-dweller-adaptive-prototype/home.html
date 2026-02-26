@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore — City Dweller</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>City Dweller</div>
+      </div>
+
+      <div class="search" role="search">
+        <span class="chip" style="padding:6px 10px">⌕</span>
+        <input data-search type="search" placeholder="Search events, places, transit…" aria-label="Search" />
+        <span class="hint">Press <kbd>/</kbd></span>
+      </div>
+
+      <div class="userpill">
+        <div class="avatar" aria-hidden="true"></div>
+        <span data-user>Guest</span>
+        <button class="btn secondary" data-logout type="button" style="padding:10px 12px">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="grid">
+      <aside class="sidebar" aria-label="Sidebar navigation">
+        <nav class="nav">
+          <a data-nav href="home.html">🏙️ Explore</a>
+          <a data-nav href="map.html">🗺️ Map</a>
+          <a data-nav href="saved.html">⭐ Saved</a>
+          <a data-nav href="profile.html">👤 Profile</a>
+          <small>Quick actions</small>
+          <a href="home.html#nearby">📍 Nearby now</a>
+          <a href="home.html#alerts">🚇 Transit alerts</a>
+        </nav>
+        <div class="hr"></div>
+        <div class="chip" style="width:100%;justify-content:space-between">
+          <span>Adaptive UI</span><span>Mobile ↔ Desktop</span>
+        </div>
+      </aside>
+
+      <main>
+        
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h2>Explore</h2>
+      <p>Hi <b data-user>Guest</b> — here are a few things that match your vibe today.</p>
+    </div>
+    <div class="row">
+      <span class="chip">Mode: <b id="modeLabel" style="color:var(--text)">—</b></span>
+      <a class="btn secondary" href="map.html">Open map</a>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="cards" id="nearby">
+    <div class="tile">
+      <div>
+        <div class="title">Street Food Pop‑Up</div>
+        <div class="meta">Quick bites + live DJ. Great for a first night in the city.</div>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <span class="badge">Food • Tonight</span>
+        <button class="btn" data-save="e1" type="button">Save</button>
+      </div>
+    </div>
+
+    <div class="tile">
+      <div>
+        <div class="title">Lakeshore Walk Route</div>
+        <div class="meta">A scenic loop with coffee stops. Best before sunset.</div>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <span class="badge">Outdoors • Sat</span>
+        <button class="btn" data-save="e2" type="button">Save</button>
+      </div>
+    </div>
+
+    <div class="tile" id="alerts">
+      <div>
+        <div class="title">Transit Alert: Blue Line</div>
+        <div class="meta">Delays between two major stops. Expect +12 minutes.</div>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <span class="badge">Transit • Now</span>
+        <button class="btn" data-save="e3" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h2>For you</h2>
+      <p>More recommendations. Layout adapts: 3‑col → 2‑col → 1‑col.</p>
+    </div>
+    <a class="btn secondary" href="saved.html">View saved</a>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="list">
+    <div class="item">
+      <div class="icon">🎟️</div>
+      <div>
+        <h3>Free Museum Hours</h3>
+        <p>Entry included with student ID. Quieter after 2 PM.</p>
+        <div class="row" style="margin-top:10px">
+          <span class="badge">Culture</span><span class="badge">Sun 2:00 PM</span>
+        </div>
+      </div>
+      <div class="right">
+        <button class="btn" data-save="e4" type="button">Save</button>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="icon">🛒</div>
+      <div>
+        <h3>Budget Grocery Spots</h3>
+        <p>3 stores with the best weekly deals within 15 minutes.</p>
+        <div class="row" style="margin-top:10px">
+          <span class="badge">Essentials</span><span class="badge">Anytime</span>
+        </div>
+      </div>
+      <div class="right">
+        <button class="btn" data-save="e5" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const mode = localStorage.getItem("cd_mode") || "new";
+  const map = {new:"New to the city", local:"Local resident", visitor:"Visitor / weekend"};
+  const el = document.getElementById("modeLabel");
+  if(el) el.textContent = map[mode] || mode;
+</script>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="bottomnav" aria-label="Bottom navigation (mobile)">
+    <div class="bottomnav-inner">
+      <a data-nav href="home.html">Explore</a>
+      <a data-nav href="map.html">Map</a>
+      <a data-nav href="saved.html">Saved</a>
+      <a data-nav href="profile.html">Profile</a>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

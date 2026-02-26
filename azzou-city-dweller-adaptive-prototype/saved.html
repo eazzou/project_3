@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saved — City Dweller</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>City Dweller</div>
+      </div>
+
+      <div class="search" role="search">
+        <span class="chip" style="padding:6px 10px">⌕</span>
+        <input data-search type="search" placeholder="Search events, places, transit…" aria-label="Search" />
+        <span class="hint">Press <kbd>/</kbd></span>
+      </div>
+
+      <div class="userpill">
+        <div class="avatar" aria-hidden="true"></div>
+        <span data-user>Guest</span>
+        <button class="btn secondary" data-logout type="button" style="padding:10px 12px">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="grid">
+      <aside class="sidebar" aria-label="Sidebar navigation">
+        <nav class="nav">
+          <a data-nav href="home.html">🏙️ Explore</a>
+          <a data-nav href="map.html">🗺️ Map</a>
+          <a data-nav href="saved.html">⭐ Saved</a>
+          <a data-nav href="profile.html">👤 Profile</a>
+          <small>Quick actions</small>
+          <a href="home.html#nearby">📍 Nearby now</a>
+          <a href="home.html#alerts">🚇 Transit alerts</a>
+        </nav>
+        <div class="hr"></div>
+        <div class="chip" style="width:100%;justify-content:space-between">
+          <span>Adaptive UI</span><span>Mobile ↔ Desktop</span>
+        </div>
+      </aside>
+
+      <main>
+        
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h2>Saved</h2>
+      <p>Items you saved from Explore. Uses localStorage so it persists while you’re in the browser.</p>
+    </div>
+    <div class="row">
+      <a class="btn secondary" href="home.html">Explore</a>
+      <button class="btn danger" type="button" id="clearSaved">Clear all</button>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="list" data-saved-mount></div>
+</div>
+
+<script>
+  document.getElementById("clearSaved").addEventListener("click", ()=>{
+    localStorage.setItem("cd_saved", "[]");
+    location.reload();
+  });
+</script>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="bottomnav" aria-label="Bottom navigation (mobile)">
+    <div class="bottomnav-inner">
+      <a data-nav href="home.html">Explore</a>
+      <a data-nav href="map.html">Map</a>
+      <a data-nav href="saved.html">Saved</a>
+      <a data-nav href="profile.html">Profile</a>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

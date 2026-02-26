@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile — City Dweller</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>City Dweller</div>
+      </div>
+
+      <div class="search" role="search">
+        <span class="chip" style="padding:6px 10px">⌕</span>
+        <input data-search type="search" placeholder="Search events, places, transit…" aria-label="Search" />
+        <span class="hint">Press <kbd>/</kbd></span>
+      </div>
+
+      <div class="userpill">
+        <div class="avatar" aria-hidden="true"></div>
+        <span data-user>Guest</span>
+        <button class="btn secondary" data-logout type="button" style="padding:10px 12px">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="grid">
+      <aside class="sidebar" aria-label="Sidebar navigation">
+        <nav class="nav">
+          <a data-nav href="home.html">🏙️ Explore</a>
+          <a data-nav href="map.html">🗺️ Map</a>
+          <a data-nav href="saved.html">⭐ Saved</a>
+          <a data-nav href="profile.html">👤 Profile</a>
+          <small>Quick actions</small>
+          <a href="home.html#nearby">📍 Nearby now</a>
+          <a href="home.html#alerts">🚇 Transit alerts</a>
+        </nav>
+        <div class="hr"></div>
+        <div class="chip" style="width:100%;justify-content:space-between">
+          <span>Adaptive UI</span><span>Mobile ↔ Desktop</span>
+        </div>
+      </aside>
+
+      <main>
+        
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h2>Profile</h2>
+      <p>Basic settings screen. The layout adapts by switching 2‑column form → 1 column on mobile.</p>
+    </div>
+    <a class="btn secondary" href="home.html">Back</a>
+  </div>
+
+  <div class="hr"></div>
+
+  <div class="cards" style="grid-template-columns: 1fr 1fr;">
+    <div class="tile" style="min-height:260px">
+      <div>
+        <div class="title">Preferences</div>
+        <div class="meta">What do you want to see more of?</div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="field">
+        <label for="pref">Primary interest</label>
+        <select id="pref">
+          <option>Food & nightlife</option>
+          <option>Culture & museums</option>
+          <option>Outdoors</option>
+          <option>Essentials</option>
+          <option>Transit updates</option>
+        </select>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="field">
+        <label for="radius">Default radius</label>
+        <select id="radius">
+          <option>0.5 miles</option>
+          <option selected>1.0 miles</option>
+          <option>2.0 miles</option>
+        </select>
+      </div>
+
+      <div class="spacer"></div>
+
+      <button class="btn" type="button" id="savePrefs">Save changes</button>
+    </div>
+
+    <div class="tile" style="min-height:260px">
+      <div>
+        <div class="title">About</div>
+        <div class="meta">This is a mid‑fi, navigation‑ready prototype with adaptive layouts.</div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="list">
+        <div class="item">
+          <div class="icon">📱</div>
+          <div>
+            <h3>Mobile adaptation</h3>
+            <p>Sidebar hides and bottom nav appears. Cards reflow to one column.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">🖥️</div>
+          <div>
+            <h3>Desktop adaptation</h3>
+            <p>Two‑column shell with sticky sidebar and split layouts.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">⚡</div>
+          <div>
+            <h3>Interactions</h3>
+            <p>Save items, clear saved, and log in/out (simulated).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 980px){
+    .cards[style*="grid-template-columns: 1fr 1fr;"]{grid-template-columns:1fr !important;}
+  }
+</style>
+
+<script>
+  const pref = document.getElementById("pref");
+  const radius = document.getElementById("radius");
+  pref.value = localStorage.getItem("cd_pref") || pref.value;
+  radius.value = localStorage.getItem("cd_radius") || radius.value;
+
+  document.getElementById("savePrefs").addEventListener("click", ()=>{
+    localStorage.setItem("cd_pref", pref.value);
+    localStorage.setItem("cd_radius", radius.value);
+    alert("Saved (prototype).");
+  });
+</script>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="bottomnav" aria-label="Bottom navigation (mobile)">
+    <div class="bottomnav-inner">
+      <a data-nav href="home.html">Explore</a>
+      <a data-nav href="map.html">Map</a>
+      <a data-nav href="saved.html">Saved</a>
+      <a data-nav href="profile.html">Profile</a>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

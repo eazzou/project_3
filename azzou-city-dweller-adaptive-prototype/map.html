@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Map — City Dweller</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>City Dweller</div>
+      </div>
+
+      <div class="search" role="search">
+        <span class="chip" style="padding:6px 10px">⌕</span>
+        <input data-search type="search" placeholder="Search events, places, transit…" aria-label="Search" />
+        <span class="hint">Press <kbd>/</kbd></span>
+      </div>
+
+      <div class="userpill">
+        <div class="avatar" aria-hidden="true"></div>
+        <span data-user>Guest</span>
+        <button class="btn secondary" data-logout type="button" style="padding:10px 12px">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="grid">
+      <aside class="sidebar" aria-label="Sidebar navigation">
+        <nav class="nav">
+          <a data-nav href="home.html">🏙️ Explore</a>
+          <a data-nav href="map.html">🗺️ Map</a>
+          <a data-nav href="saved.html">⭐ Saved</a>
+          <a data-nav href="profile.html">👤 Profile</a>
+          <small>Quick actions</small>
+          <a href="home.html#nearby">📍 Nearby now</a>
+          <a href="home.html#alerts">🚇 Transit alerts</a>
+        </nav>
+        <div class="hr"></div>
+        <div class="chip" style="width:100%;justify-content:space-between">
+          <span>Adaptive UI</span><span>Mobile ↔ Desktop</span>
+        </div>
+      </aside>
+
+      <main>
+        
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h2>Map</h2>
+      <p>Mid‑fi “map + results” screen. On desktop it’s a split layout; on mobile it stacks.</p>
+    </div>
+    <div class="row">
+      <a class="btn secondary" href="home.html">Back to Explore</a>
+      <a class="btn" href="saved.html">Saved</a>
+    </div>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<div class="cards" style="grid-template-columns: 1.1fr .9fr;">
+  <div class="tile" style="min-height:340px">
+    <div>
+      <div class="title">Map canvas (placeholder)</div>
+      <div class="meta">In a real build, this would be an interactive map. Here it’s a layout + interaction mock.</div>
+    </div>
+
+    <div class="row" style="gap:10px;flex-wrap:wrap">
+      <span class="badge">Pins: 5</span>
+      <span class="badge">Radius: 1.2 mi</span>
+      <span class="badge">Filter: Food</span>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="row">
+      <button class="btn secondary" type="button">Change radius</button>
+      <button class="btn secondary" type="button">Filters</button>
+      <button class="btn" type="button">Route</button>
+    </div>
+  </div>
+
+  <div class="tile" style="min-height:340px">
+    <div>
+      <div class="title">Results</div>
+      <div class="meta">Tap an item to “preview.”</div>
+    </div>
+
+    <div class="list" style="margin-top:10px">
+      <div class="item">
+        <div class="icon">🍜</div>
+        <div>
+          <h3>Noodle Spot</h3>
+          <p>0.4 mi • 10 min walk • $$</p>
+        </div>
+        <div class="right">
+          <span class="badge">Open</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="icon">☕</div>
+        <div>
+          <h3>Late‑Night Café</h3>
+          <p>0.6 mi • 12 min walk • $</p>
+        </div>
+        <div class="right">
+          <span class="badge">Busy</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="icon">🎶</div>
+        <div>
+          <h3>Live Music Bar</h3>
+          <p>0.9 mi • 18 min walk • $$</p>
+        </div>
+        <div class="right">
+          <span class="badge">Tonight</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="row" style="justify-content:space-between">
+      <span class="chip">Adaptive: split → stacked</span>
+      <a class="btn secondary" href="profile.html">Preferences</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 980px){
+    .cards[style*="grid-template-columns: 1.1fr .9fr;"]{grid-template-columns:1fr !important;}
+  }
+</style>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="bottomnav" aria-label="Bottom navigation (mobile)">
+    <div class="bottomnav-inner">
+      <a data-nav href="home.html">Explore</a>
+      <a data-nav href="map.html">Map</a>
+      <a data-nav href="saved.html">Saved</a>
+      <a data-nav href="profile.html">Profile</a>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

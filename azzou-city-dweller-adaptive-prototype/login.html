@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — City Dweller</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="auth">
+    <div class="auth-card">
+      <section class="hero" aria-label="App introduction">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>City Dweller</div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <h1>Find what’s happening near you.</h1>
+        <p>
+          A mid‑fi style prototype for exploring events, transit alerts, and places in a city.
+          This prototype is <b>adaptive</b> (desktop sidebar → mobile bottom nav, card grids reflow, and layout changes).
+        </p>
+
+        <div class="cards" style="margin-top:14px">
+          <div class="tile">
+            <div>
+              <div class="title">Explore</div>
+              <div class="meta">Curated cards for food, culture, transit, and essentials.</div>
+            </div>
+            <div class="row"><span class="badge">Adaptive cards</span></div>
+          </div>
+          <div class="tile">
+            <div>
+              <div class="title">Map</div>
+              <div class="meta">A split layout that collapses on mobile into stacked panels.</div>
+            </div>
+            <div class="row"><span class="badge">Responsive layout</span></div>
+          </div>
+          <div class="tile">
+            <div>
+              <div class="title">Saved</div>
+              <div class="meta">Save items from Explore and see them collected here.</div>
+            </div>
+            <div class="row"><span class="badge">Local storage</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="login" aria-label="Login form">
+        <h2 style="margin:0 0 8px">Log in</h2>
+        <p style="margin:0 0 14px;color:var(--muted)">No real auth — type any name and continue.</p>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="e.g., Adam" required />
+          </div>
+
+          <div class="spacer"></div>
+
+          <div class="field">
+            <label for="mode">Experience mode (adaptive example)</label>
+            <select id="mode" name="mode">
+              <option value="new">New to the city</option>
+              <option value="local">Local resident</option>
+              <option value="visitor">Visitor / weekend</option>
+            </select>
+          </div>
+
+          <div class="spacer"></div>
+
+          <button class="btn" type="submit" style="width:100%">Continue</button>
+
+          <div class="spacer"></div>
+
+          <div class="chip" style="width:100%;justify-content:space-between">
+            <span>Tip</span><span>Resize window to see adaptation</span>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const nameEl = document.getElementById("name");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (nameEl.value || "Guest").trim();
+      localStorage.setItem("cd_authed", "1");
+      localStorage.setItem("cd_user", name);
+      localStorage.setItem("cd_mode", document.getElementById("mode").value);
+      location.href = "home.html";
+    });
+  </script>
+</body>
+</html>
